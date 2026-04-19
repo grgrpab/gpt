@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Five Nights at Trillium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       MAIN MENU SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="menu-screen" class="screen active">
+    <div class="menu-bg-flicker"></div>
+    <div class="menu-content">
+      <div class="menu-logo">
+        <div class="logo-top">FIVE NIGHTS AT</div>
+        <div class="logo-main">TRILLIUM</div>
+        <div class="logo-sub">A Night Security Experience</div>
+      </div>
+      <div class="menu-buttons">
+        <button id="btn-start" class="menu-btn">▶ START GAME</button>
+        <button id="btn-howto" class="menu-btn secondary">? HOW TO PLAY</button>
+      </div>
+      <div class="menu-footer">
+        Night 1 of 5 &nbsp;|&nbsp; Survive until 6 AM
+      </div>
+    </div>
+    <div class="static-overlay"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       HOW TO PLAY SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="howto-screen" class="screen">
+    <div class="howto-content">
+      <h2>HOW TO SURVIVE</h2>
+      <ul>
+        <li>🔦 Use <strong>LIGHTS</strong> to check the hallways beside your classroom.</li>
+        <li>🚪 Use <strong>DOORS</strong> to seal off entrances when a teacher is nearby.</li>
+        <li>📹 Use <strong>CAMERAS</strong> to monitor the school and track Mrs. Kenney and The Principal.</li>
+        <li>⚡ Each action drains <strong>POWER</strong>. If power runs out, the doors open and the lights go out.</li>
+        <li>⏰ Survive from <strong>12 AM to 6 AM</strong> to complete the night.</li>
+        <li>👀 If a teacher reaches your room unblocked — it's over.</li>
+      </ul>
+      <button id="btn-back" class="menu-btn secondary">← BACK</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       CINEMATIC INTRO SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="intro-screen" class="screen">
+    <canvas id="intro-canvas"></canvas>
+    <button id="btn-skip-intro">SKIP ▶▶</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       NIGHT INTRO SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="night-intro" class="screen">
+    <div class="night-intro-content">
+      <div id="night-number-display">NIGHT 1</div>
+      <div class="night-intro-sub">Good luck. You'll need it.</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       GAME OVER SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="gameover-screen" class="screen">
+    <div class="gameover-content">
+      <div id="gameover-title">IT'S DETENTION</div>
+      <div id="gameover-sub">You didn't make it to 6 AM.</div>
+      <button id="btn-retry" class="menu-btn danger">↺ TRY AGAIN</button>
+      <button id="btn-menu" class="menu-btn secondary">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       WIN SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="win-screen" class="screen">
+    <div class="win-content">
+      <div id="win-title">6 AM!</div>
+      <div id="win-sub">You survived the night.</div>
+      <div id="win-night-display"></div>
+      <button id="btn-next-night" class="menu-btn">▶ NEXT NIGHT</button>
+      <button id="btn-menu-win" class="menu-btn secondary">⌂ MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       JUMPSCARE OVERLAY
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="jumpscare-overlay" class="hidden">
+    <canvas id="jumpscare-canvas"></canvas>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════
+       MAIN GAME SCREEN
+  ═══════════════════════════════════════════════════════════════════ -->
+  <div id="game-screen" class="screen">
+
+    <!-- Top HUD -->
+    <div id="hud">
+      <div id="hud-power">
+        <span class="hud-label">POWER</span>
+        <div id="power-bar-wrap">
+          <div id="power-bar"></div>
+        </div>
+        <span id="power-pct">100%</span>
+      </div>
+      <div id="hud-time">
+        <span id="time-display">12 AM</span>
+        <span class="hud-label" id="night-label">NIGHT 1</span>
+      </div>
+      <div id="hud-usage">
+        <span class="hud-label">USAGE</span>
+        <span id="usage-display">1.0x</span>
+      </div>
+    </div>
+
+    <!-- Camera Panel -->
+    <div id="camera-panel" class="hidden">
+      <div id="camera-feed">
+        <canvas id="cam-canvas"></canvas>
+        <div id="cam-label"></div>
+        <div id="cam-static"></div>
+      </div>
+      <div id="camera-selector">
+        <button class="cam-btn active" data-cam="r78">R7/8 CLASS</button>
+        <button class="cam-btn" data-cam="gym">GYM</button>
+        <button class="cam-btn" data-cam="activity">ACTIVITY ROOM</button>
+        <button class="cam-btn" data-cam="office">OFFICE</button>
+        <button class="cam-btn" data-cam="hallL">HALL LEFT</button>
+        <button class="cam-btn" data-cam="hallR">HALL RIGHT</button>
+      </div>
+      <button id="btn-close-cam" class="cam-close-btn">▼ CLOSE CAMERAS</button>
+    </div>
+
+    <!-- Office View -->
+    <div id="office-view">
+      <canvas id="office-canvas"></canvas>
+
+      <div id="left-controls" class="side-controls left">
+        <button id="btn-light-left" class="light-btn">💡 LIGHT</button>
+        <button id="btn-door-left" class="door-btn">🚪 DOOR</button>
+      </div>
+
+      <div id="right-controls" class="side-controls right">
+        <button id="btn-light-right" class="light-btn">💡 LIGHT</button>
+        <button id="btn-door-right" class="door-btn">🚪 DOOR</button>
+      </div>
+
+      <button id="btn-open-cam">📹 CAMERAS</button>
+
+      <div id="door-left-status" class="door-indicator left-ind">DOOR OPEN</div>
+      <div id="door-right-status" class="door-indicator right-ind">DOOR OPEN</div>
+
+      <div id="light-left-reveal" class="light-reveal left hidden"></div>
+      <div id="light-right-reveal" class="light-reveal right hidden"></div>
+
+      <div id="at-door-left" class="at-door-display left hidden">👁</div>
+      <div id="at-door-right" class="at-door-display right hidden">👁</div>
+    </div>
+
+    <div id="flicker-overlay"></div>
+
+  </div>
+
+  <!-- Single combined script — intro + game in one file -->
+  <script src="game.js"></script>
+</body>
+</html>

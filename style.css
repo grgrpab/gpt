@@ -1,0 +1,729 @@
+/* ═══════════════════════════════════════════
+   FIVE NIGHTS AT TRILLIUM — STYLES
+   Edit colours / layout / fonts here
+═══════════════════════════════════════════ */
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-darker: #050505;
+  --accent-red: #cc2200;
+  --accent-orange: #e07000;
+  --accent-yellow: #e8c840;
+  --text-dim: #888;
+  --text-bright: #ddd;
+  --text-white: #fff;
+  --door-color: #3a2a14;
+  --flicker-speed: 0.12s;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-darker);
+  font-family: 'Courier New', Courier, monospace;
+  color: var(--text-bright);
+  overflow: hidden;
+}
+
+/* ─── SCREENS ─────────────────────────────── */
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+.screen.active {
+  display: flex;
+}
+
+/* ─── MAIN MENU ─────────────────────────────── */
+
+#menu-screen {
+  background: var(--bg-darker);
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.menu-bg-flicker {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #1a0a00 0%, #050505 70%);
+  animation: bgPulse 4s ease-in-out infinite alternate;
+}
+
+@keyframes bgPulse {
+  0% { opacity: 0.7; }
+  100% { opacity: 1; }
+}
+
+.static-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='black'/%3E%3Crect x='0' y='0' width='2' height='2' fill='%23111' opacity='0.5'/%3E%3Crect x='2' y='2' width='2' height='2' fill='%23111' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.menu-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.menu-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.logo-top {
+  font-size: 1.2rem;
+  letter-spacing: 0.4em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.logo-main {
+  font-size: 4rem;
+  font-weight: bold;
+  color: var(--accent-yellow);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 30px rgba(232,200,64,0.5), 0 0 60px rgba(232,200,64,0.2);
+  animation: logoFlicker 3s infinite;
+}
+
+@keyframes logoFlicker {
+  0%, 97%, 100% { opacity: 1; }
+  98% { opacity: 0.3; }
+  99% { opacity: 0.8; }
+}
+
+.logo-sub {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 260px;
+}
+
+.menu-btn {
+  padding: 0.8rem 2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border: 1px solid var(--accent-orange);
+  background: transparent;
+  color: var(--accent-orange);
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+
+.menu-btn:hover {
+  background: var(--accent-orange);
+  color: var(--bg-darker);
+  transform: scale(1.03);
+}
+
+.menu-btn.secondary {
+  border-color: var(--text-dim);
+  color: var(--text-dim);
+}
+.menu-btn.secondary:hover {
+  background: var(--text-dim);
+  color: var(--bg-darker);
+}
+
+.menu-btn.danger {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+.menu-btn.danger:hover {
+  background: var(--accent-red);
+  color: #fff;
+}
+
+.menu-footer {
+  font-size: 0.7rem;
+  color: #444;
+  letter-spacing: 0.15em;
+}
+
+/* ─── HOW TO PLAY ─────────────────────────────── */
+
+#howto-screen {
+  background: rgba(0,0,0,0.95);
+}
+
+.howto-content {
+  max-width: 550px;
+  padding: 2rem;
+  border: 1px solid #333;
+  background: #0d0d0d;
+}
+
+.howto-content h2 {
+  color: var(--accent-yellow);
+  letter-spacing: 0.2em;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.howto-content ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 2rem;
+}
+
+.howto-content li {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--text-bright);
+  padding-left: 0.5rem;
+  border-left: 2px solid #333;
+}
+
+.howto-content strong {
+  color: var(--accent-yellow);
+}
+
+/* ─── CINEMATIC INTRO SCREEN ──────────────────── */
+
+#intro-screen {
+  background: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+#intro-canvas {
+  /* Do NOT set CSS width/height — let the JS canvas attributes control size.
+     CSS sizing fights with canvas pixel dimensions and causes blank output. */
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+}
+
+/* Skip button — fades in after a few seconds */
+#btn-skip-intro {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 10;
+  padding: 0.4rem 1rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(0,0,0,0.5);
+  color: rgba(255,255,255,0.5);
+  opacity: 0;
+  display: none;
+  transition: all 0.2s;
+}
+
+#btn-skip-intro:hover {
+  border-color: rgba(255,255,255,0.7);
+  color: rgba(255,255,255,0.9);
+  background: rgba(0,0,0,0.8);
+}
+
+/* ─── NIGHT INTRO ─────────────────────────────── */
+
+#night-intro {
+  background: #000;
+  flex-direction: column;
+}
+
+.night-intro-content {
+  text-align: center;
+}
+
+#night-number-display {
+  font-size: 5rem;
+  color: var(--accent-red);
+  letter-spacing: 0.3em;
+  animation: nightIn 1s ease-out;
+}
+
+.night-intro-sub {
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+@keyframes nightIn {
+  from { opacity: 0; transform: scale(2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ─── GAME OVER ─────────────────────────────── */
+
+#gameover-screen {
+  background: #000;
+  flex-direction: column;
+}
+
+.gameover-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+#gameover-title {
+  font-size: 3.5rem;
+  color: var(--accent-red);
+  letter-spacing: 0.15em;
+  animation: shakeIn 0.5s ease-out;
+}
+
+#gameover-sub {
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+@keyframes shakeIn {
+  0% { transform: translateX(-20px); opacity: 0; }
+  50% { transform: translateX(10px); }
+  100% { transform: translateX(0); opacity: 1; }
+}
+
+/* ─── WIN SCREEN ─────────────────────────────── */
+
+#win-screen {
+  background: #000;
+  flex-direction: column;
+}
+
+.win-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#win-title {
+  font-size: 5rem;
+  color: var(--accent-yellow);
+  letter-spacing: 0.2em;
+}
+
+#win-sub {
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+#win-night-display {
+  color: #555;
+  font-size: 0.8rem;
+}
+
+/* ─── HUD ─────────────────────────────── */
+
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50px;
+  background: rgba(0,0,0,0.85);
+  border-bottom: 1px solid #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 50;
+}
+
+.hud-label {
+  font-size: 0.65rem;
+  color: #555;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+}
+
+#hud-power {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+#power-bar-wrap {
+  width: 120px;
+  height: 10px;
+  background: #1a1a1a;
+  border: 1px solid #333;
+}
+
+#power-bar {
+  height: 100%;
+  width: 100%;
+  background: #00aa44;
+  transition: width 0.3s, background 0.5s;
+}
+
+#power-pct {
+  font-size: 0.85rem;
+  color: var(--text-bright);
+  min-width: 40px;
+}
+
+#hud-time {
+  text-align: center;
+}
+
+#time-display {
+  font-size: 1.4rem;
+  color: var(--accent-yellow);
+  letter-spacing: 0.15em;
+}
+
+#night-label {
+  font-size: 0.65rem;
+  color: #555;
+  letter-spacing: 0.1em;
+}
+
+#hud-usage {
+  text-align: right;
+}
+
+#usage-display {
+  font-size: 1rem;
+  color: var(--text-bright);
+}
+
+/* ─── GAME SCREEN ─────────────────────────────── */
+
+#game-screen {
+  background: #080808;
+  position: relative;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ─── OFFICE VIEW ─────────────────────────────── */
+
+#office-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#office-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* ─── SIDE CONTROLS ─────────────────────────────── */
+
+.side-controls {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  z-index: 20;
+}
+
+.side-controls.left { left: 1rem; }
+.side-controls.right { right: 1rem; }
+
+.light-btn, .door-btn {
+  padding: 0.5rem 0.8rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: 1px solid #444;
+  background: rgba(0,0,0,0.7);
+  color: var(--text-dim);
+  transition: all 0.15s;
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.light-btn:hover, .door-btn:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.light-btn.active {
+  background: rgba(255,220,50,0.15);
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+.door-btn.closed {
+  background: rgba(200,50,20,0.15);
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+/* ─── CAMERA BUTTON ─────────────────────────────── */
+
+#btn-open-cam {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.6rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border: 1px solid #555;
+  background: rgba(0,0,0,0.8);
+  color: var(--text-bright);
+  z-index: 20;
+  transition: all 0.15s;
+}
+
+#btn-open-cam:hover {
+  border-color: var(--accent-yellow);
+  color: var(--accent-yellow);
+}
+
+/* ─── DOOR INDICATORS ─────────────────────────────── */
+
+.door-indicator {
+  position: absolute;
+  top: 60px;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  padding: 3px 8px;
+  background: rgba(0,0,0,0.6);
+  z-index: 20;
+}
+
+.door-indicator.left-ind { left: 1rem; color: #0a0; }
+.door-indicator.right-ind { right: 1rem; color: #0a0; }
+.door-indicator.closed-ind { color: var(--accent-red) !important; }
+
+/* ─── LIGHT REVEAL ─────────────────────────────── */
+
+.light-reveal {
+  position: absolute;
+  top: 50px;
+  bottom: 0;
+  width: 220px;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.1s;
+}
+.light-reveal.hidden { opacity: 0; }
+.light-reveal.left {
+  left: 0;
+  background: linear-gradient(to right, rgba(255,255,160,0.08) 0%, transparent 100%);
+}
+.light-reveal.right {
+  right: 0;
+  background: linear-gradient(to left, rgba(255,255,160,0.08) 0%, transparent 100%);
+}
+
+/* ─── AT-DOOR DISPLAY ─────────────────────────────── */
+
+.at-door-display {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  z-index: 15;
+  animation: eyePulse 0.5s infinite;
+}
+
+.at-door-display.left { left: 90px; }
+.at-door-display.right { right: 90px; }
+.at-door-display.hidden { display: none; }
+
+@keyframes eyePulse {
+  0%, 100% { opacity: 1; transform: translateY(-50%) scale(1); }
+  50% { opacity: 0.4; transform: translateY(-50%) scale(0.9); }
+}
+
+/* ─── CAMERA PANEL ─────────────────────────────── */
+
+#camera-panel {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 30;
+  padding-top: 50px;
+}
+
+#camera-panel.hidden { display: none; }
+
+#camera-feed {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  flex: 1;
+  overflow: hidden;
+}
+
+#cam-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#cam-label {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-size: 0.75rem;
+  color: #0f0;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+}
+
+#cam-static {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: camStatic 0.08s infinite;
+  mix-blend-mode: overlay;
+  opacity: 0.06;
+}
+
+@keyframes camStatic {
+  0%   { background-position: 0 0; }
+  25%  { background-position: 3px 5px; }
+  50%  { background-position: -2px 1px; }
+  75%  { background-position: 4px -3px; }
+  100% { background-position: -1px 2px; }
+}
+
+#camera-selector {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.5rem;
+  background: rgba(0,0,0,0.9);
+  border-top: 1px solid #222;
+  width: 100%;
+}
+
+.cam-btn {
+  padding: 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: 1px solid #333;
+  background: rgba(0,0,0,0.8);
+  color: #555;
+  transition: all 0.1s;
+}
+
+.cam-btn.active, .cam-btn:hover {
+  border-color: #0f0;
+  color: #0f0;
+  background: rgba(0,50,0,0.3);
+}
+
+.cam-close-btn {
+  padding: 0.4rem 2rem;
+  font-family: inherit;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  border: 1px solid #444;
+  background: rgba(0,0,0,0.9);
+  color: #888;
+  margin: 0.4rem 0;
+  transition: all 0.15s;
+}
+
+.cam-close-btn:hover {
+  color: #fff;
+  border-color: #888;
+}
+
+/* ─── FLICKER OVERLAY ─────────────────────────────── */
+
+#flicker-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  animation: screenFlicker 0.15s infinite;
+  background: transparent;
+}
+
+@keyframes screenFlicker {
+  0%, 92%, 100% { opacity: 0; }
+  93% { opacity: 0.04; background: #fff; }
+  95% { opacity: 0; }
+  97% { opacity: 0.02; background: #f00; }
+}
+
+/* ─── JUMPSCARE ─────────────────────────────── */
+
+#jumpscare-overlay {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#jumpscare-overlay.hidden { display: none; }
+
+#jumpscare-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ─── POWER LOW PULSE ─────────────────────────────── */
+
+.power-critical #flicker-overlay {
+  animation: powerCritical 1s infinite;
+}
+
+@keyframes powerCritical {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 0.08; background: #f00; }
+}
+
+/* ─── UTILITY ─────────────────────────────── */
+.hidden { display: none !important; }
